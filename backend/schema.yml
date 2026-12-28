@@ -1,0 +1,1990 @@
+openapi: 3.0.3
+info:
+  title: Folio API
+  version: '1'
+paths:
+  /api/account:
+    patch:
+      operationId: account_partial_update
+      tags:
+      - account
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAccountPatchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAccountPatchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAccountPatchRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    delete:
+      operationId: account_destroy
+      tags:
+      - account
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/account/export:
+    get:
+      operationId: account_export_retrieve
+      tags:
+      - account
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/books:
+    get:
+      operationId: books_list
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+          description: ''
+  /api/books/{book_id}:
+    get:
+      operationId: books_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookDetail'
+          description: ''
+    patch:
+      operationId: books_partial_update
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBookPatchRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBookPatchRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBookPatchRequest'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookDetail'
+          description: ''
+    delete:
+      operationId: books_destroy
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/books/{book_id}/ask:
+    get:
+      operationId: books_ask_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskState'
+          description: ''
+    post:
+      operationId: books_ask_create
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuestionRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuestionRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuestionRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Turn'
+          description: ''
+    delete:
+      operationId: books_ask_destroy
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/books/{book_id}/ask/boundary:
+    put:
+      operationId: books_ask_boundary_update
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BoundaryRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BoundaryRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BoundaryRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskState'
+          description: ''
+  /api/books/{book_id}/ask/notes:
+    get:
+      operationId: books_ask_notes_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notes'
+          description: ''
+    post:
+      operationId: books_ask_notes_create
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notes'
+          description: ''
+  /api/books/{book_id}/ask/turns/{turn_id}:
+    get:
+      operationId: books_ask_turns_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: turn_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Turn'
+          description: ''
+  /api/books/{book_id}/chapters/{chapter_id}:
+    post:
+      operationId: books_chapters_create
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: chapter_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - books
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChapterEditRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChapterEditRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChapterEditRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookDetail'
+          description: ''
+  /api/books/{book_id}/content:
+    get:
+      operationId: books_content_retrieve
+      description: The text of a range of blocks, or of the whole book for offline
+        reading.
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: end
+        schema:
+          type: integer
+      - in: query
+        name: start
+        schema:
+          type: integer
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+          description: ''
+  /api/books/{book_id}/cover:
+    get:
+      operationId: books_cover_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+    post:
+      operationId: books_cover_create
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookDetail'
+          description: ''
+  /api/books/{book_id}/epub:
+    get:
+      operationId: books_epub_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/books/{book_id}/figures/{name}:
+    get:
+      operationId: books_figures_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: name
+        schema:
+          type: string
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/books/{book_id}/job:
+    get:
+      operationId: books_job_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+  /api/books/{book_id}/marks:
+    get:
+      operationId: books_marks_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Marks'
+          description: ''
+  /api/books/{book_id}/notes.md:
+    get:
+      operationId: books_notes.md_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ''
+  /api/books/{book_id}/original:
+    get:
+      operationId: books_original_retrieve
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Url'
+          description: ''
+  /api/books/{book_id}/reprocess:
+    post:
+      operationId: books_reprocess_create
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+  /api/books/{book_id}/search:
+    get:
+      operationId: books_search_retrieve
+      parameters:
+      - in: query
+        name: ahead
+        schema:
+          type: boolean
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: query
+        name: q
+        schema:
+          type: string
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookSearchResult'
+          description: ''
+  /api/books/{book_id}/uploaded:
+    post:
+      operationId: books_uploaded_create
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - books
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+  /api/clippings:
+    get:
+      operationId: clippings_list
+      tags:
+      - clippings
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Clipping'
+          description: ''
+    post:
+      operationId: clippings_create
+      tags:
+      - clippings
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportSummary'
+          description: ''
+    delete:
+      operationId: clippings_destroy
+      description: Clears the clippings list. Highlights already placed in books stay.
+      tags:
+      - clippings
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/search:
+    get:
+      operationId: search_retrieve
+      parameters:
+      - in: query
+        name: q
+        schema:
+          type: string
+        required: true
+      tags:
+      - search
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibrarySearchResult'
+          description: ''
+  /api/session:
+    get:
+      operationId: session_retrieve
+      description: First call of every visit. Sets the CSRF cookie.
+      tags:
+      - session
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+  /api/stats:
+    get:
+      operationId: stats_retrieve
+      tags:
+      - stats
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Stats'
+          description: ''
+  /api/sync:
+    post:
+      operationId: sync_create
+      tags:
+      - sync
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyncRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SyncRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SyncRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncResponse'
+          description: ''
+  /api/translate:
+    post:
+      operationId: translate_create
+      tags:
+      - translate
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranslateRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TranslateRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TranslateRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslateResponse'
+          description: ''
+  /api/uploads:
+    post:
+      operationId: uploads_create
+      tags:
+      - uploads
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UploadRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UploadRequestRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadTicket'
+          description: ''
+  /api/words:
+    get:
+      operationId: words_list
+      tags:
+      - words
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Word'
+          description: ''
+components:
+  schemas:
+    ActionEnum:
+      enum:
+      - rename
+      - merge
+      - split
+      type: string
+      description: |-
+        * `rename` - rename
+        * `merge` - merge
+        * `split` - split
+    AskState:
+      type: object
+      properties:
+        configured:
+          type: boolean
+        enabled:
+          type: boolean
+          nullable: true
+        guard_on:
+          type: boolean
+        needs_boundary:
+          type: boolean
+        boundary:
+          allOf:
+          - $ref: '#/components/schemas/Place'
+          nullable: true
+        furthest:
+          allOf:
+          - $ref: '#/components/schemas/Place'
+          nullable: true
+        spent_usd:
+          type: number
+          format: double
+        cap_usd:
+          type: number
+          format: double
+        turns:
+          type: array
+          items:
+            $ref: '#/components/schemas/Turn'
+      required:
+      - boundary
+      - cap_usd
+      - configured
+      - enabled
+      - furthest
+      - guard_on
+      - needs_boundary
+      - spent_usd
+      - turns
+    Block:
+      type: object
+      properties:
+        id:
+          type: string
+        n:
+          type: integer
+        t:
+          type: string
+        x:
+          type: string
+        m:
+          type: array
+          items:
+            $ref: '#/components/schemas/Mark'
+        p:
+          type: integer
+        e:
+          type: object
+          additionalProperties: {}
+      required:
+      - id
+      - n
+      - t
+      - x
+    Book:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 500
+        author:
+          type: string
+          maxLength: 500
+        language:
+          type: string
+          maxLength: 20
+        format:
+          $ref: '#/components/schemas/FormatEnum'
+        status:
+          $ref: '#/components/schemas/BookStatus'
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+        error:
+          type: string
+        page_count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        word_count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        block_count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        confidence:
+          type: number
+          format: double
+        warnings: {}
+        guard_on:
+          type: boolean
+        hide_future_titles:
+          type: boolean
+        content_version:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        cover_version:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        opened_at:
+          type: string
+          format: date-time
+          nullable: true
+        finished_at:
+          type: string
+          format: date-time
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        collections:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        progress:
+          type: number
+          format: double
+          readOnly: true
+        reading_state:
+          type: string
+          readOnly: true
+        file_size:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+      required:
+      - collections
+      - cover_version
+      - created_at
+      - file_size
+      - format
+      - id
+      - progress
+      - reading_state
+      - tags
+      - title
+    BookDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 500
+        author:
+          type: string
+          maxLength: 500
+        language:
+          type: string
+          maxLength: 20
+        format:
+          $ref: '#/components/schemas/FormatEnum'
+        status:
+          $ref: '#/components/schemas/BookStatus'
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+        error:
+          type: string
+        page_count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        word_count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        block_count:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        confidence:
+          type: number
+          format: double
+        warnings: {}
+        guard_on:
+          type: boolean
+        hide_future_titles:
+          type: boolean
+        content_version:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        cover_version:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        opened_at:
+          type: string
+          format: date-time
+          nullable: true
+        finished_at:
+          type: string
+          format: date-time
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        collections:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        progress:
+          type: number
+          format: double
+          readOnly: true
+        reading_state:
+          type: string
+          readOnly: true
+        file_size:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        chapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Chapter'
+          readOnly: true
+        position:
+          allOf:
+          - $ref: '#/components/schemas/Position'
+          nullable: true
+          readOnly: true
+        page_labels:
+          type: object
+          additionalProperties:
+            type: string
+      required:
+      - chapters
+      - collections
+      - cover_version
+      - created_at
+      - file_size
+      - format
+      - id
+      - page_labels
+      - position
+      - progress
+      - reading_state
+      - tags
+      - title
+    BookSearchResult:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchHit'
+        hidden_ahead:
+          type: integer
+      required:
+      - hidden_ahead
+      - results
+    BookStatus:
+      enum:
+      - uploading
+      - processing
+      - review
+      - ready
+      - failed
+      type: string
+      description: |-
+        * `uploading` - Uploading
+        * `processing` - Processing
+        * `review` - Review
+        * `ready` - Ready
+        * `failed` - Failed
+    Bookmark:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        bid:
+          type: string
+          maxLength: 16
+        offset:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        ordinal:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        snippet:
+          type: string
+          maxLength: 200
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - bid
+      - created_at
+    BoundaryRequestKindEnum:
+      enum:
+      - page
+      - chapter
+      - finished
+      type: string
+      description: |-
+        * `page` - page
+        * `chapter` - chapter
+        * `finished` - finished
+    BoundaryRequestRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/BoundaryRequestKindEnum'
+        bid:
+          type: string
+          minLength: 1
+          maxLength: 16
+        offset:
+          type: integer
+          minimum: 0
+        chapter_id:
+          type: integer
+        confirm:
+          type: boolean
+          default: false
+      required:
+      - kind
+    Chapter:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 500
+        kind:
+          $ref: '#/components/schemas/ChapterKindEnum'
+        start:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        end:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          description: Last block ordinal, inclusive
+      required:
+      - end
+      - id
+      - start
+    ChapterEditRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/ActionEnum'
+        title:
+          type: string
+          default: ''
+          maxLength: 500
+        bid:
+          type: string
+          minLength: 1
+          default: ''
+          maxLength: 16
+      required:
+      - action
+    ChapterKindEnum:
+      enum:
+      - front
+      - body
+      - back
+      type: string
+      description: |-
+        * `front` - Front
+        * `body` - Body
+        * `back` - Back
+    ChapterNote:
+      type: object
+      properties:
+        start:
+          type: integer
+        title:
+          type: string
+        summary:
+          type: string
+        characters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Character'
+      required:
+      - characters
+      - start
+      - summary
+      - title
+    Character:
+      type: object
+      properties:
+        name:
+          type: string
+        about:
+          type: string
+      required:
+      - about
+      - name
+    Clipping:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        book_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        book_title:
+          type: string
+          readOnly: true
+          default: ''
+        title:
+          type: string
+          maxLength: 500
+        author:
+          type: string
+          maxLength: 300
+        kind:
+          type: string
+          maxLength: 10
+        location:
+          type: string
+          maxLength: 60
+        added:
+          type: string
+          maxLength: 120
+        text:
+          type: string
+        placed:
+          type: boolean
+          readOnly: true
+      required:
+      - book_id
+      - book_title
+      - id
+      - kind
+      - placed
+      - title
+    ColourEnum:
+      enum:
+      - sand
+      - sage
+      - sky
+      - rose
+      type: string
+      description: |-
+        * `sand` - Sand
+        * `sage` - Sage
+        * `sky` - Sky
+        * `rose` - Rose
+    Content:
+      type: object
+      properties:
+        content_version:
+          type: integer
+        blocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Block'
+      required:
+      - blocks
+      - content_version
+    FormatEnum:
+      enum:
+      - pdf
+      - epub
+      type: string
+      description: |-
+        * `pdf` - pdf
+        * `epub` - epub
+    Highlight:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        start_bid:
+          type: string
+          maxLength: 16
+        start_offset:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        end_bid:
+          type: string
+          maxLength: 16
+        end_offset:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        ordinal:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        text:
+          type: string
+        colour:
+          $ref: '#/components/schemas/ColourEnum'
+        note:
+          type: string
+        source:
+          type: string
+          maxLength: 6
+        detached:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - text
+      - updated_at
+    ImportSummary:
+      type: object
+      properties:
+        read:
+          type: integer
+        new:
+          type: integer
+        placed:
+          type: integer
+        unmatched:
+          type: integer
+      required:
+      - new
+      - placed
+      - read
+      - unmatched
+    Job:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/JobKindEnum'
+        status:
+          $ref: '#/components/schemas/JobStatus'
+        stage:
+          type: string
+          maxLength: 60
+        detail:
+          type: string
+          maxLength: 200
+        progress:
+          type: number
+          format: double
+        error:
+          type: string
+      required:
+      - id
+      - kind
+    JobKindEnum:
+      enum:
+      - ingest
+      - embed
+      - delete_files
+      type: string
+      description: |-
+        * `ingest` - Ingest
+        * `embed` - Embed
+        * `delete_files` - Delete Files
+    JobStatus:
+      enum:
+      - queued
+      - running
+      - done
+      - failed
+      type: string
+      description: |-
+        * `queued` - Queued
+        * `running` - Running
+        * `done` - Done
+        * `failed` - Failed
+    LibraryBookHit:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        author:
+          type: string
+      required:
+      - author
+      - id
+      - title
+    LibraryNoteHit:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        book_id:
+          type: string
+          format: uuid
+        book_title:
+          type: string
+        text:
+          type: string
+        note:
+          type: string
+        bid:
+          type: string
+      required:
+      - bid
+      - book_id
+      - book_title
+      - id
+      - note
+      - text
+    LibraryPassage:
+      type: object
+      properties:
+        bid:
+          type: string
+        ordinal:
+          type: integer
+        page:
+          type: integer
+          nullable: true
+        before:
+          type: string
+        match:
+          type: string
+        after:
+          type: string
+        offset:
+          type: integer
+        book_id:
+          type: string
+          format: uuid
+        book_title:
+          type: string
+      required:
+      - after
+      - before
+      - bid
+      - book_id
+      - book_title
+      - match
+      - offset
+      - ordinal
+      - page
+    LibrarySearchResult:
+      type: object
+      properties:
+        books:
+          type: array
+          items:
+            $ref: '#/components/schemas/LibraryBookHit'
+        notes:
+          type: array
+          items:
+            $ref: '#/components/schemas/LibraryNoteHit'
+        passages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LibraryPassage'
+        hidden_ahead:
+          type: integer
+      required:
+      - books
+      - hidden_ahead
+      - notes
+      - passages
+    Mark:
+      type: object
+      properties:
+        t:
+          type: string
+        s:
+          type: integer
+        e:
+          type: integer
+        ref:
+          type: string
+      required:
+      - e
+      - s
+      - t
+    Marks:
+      type: object
+      properties:
+        highlights:
+          type: array
+          items:
+            $ref: '#/components/schemas/Highlight'
+        bookmarks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Bookmark'
+      required:
+      - bookmarks
+      - highlights
+    ModeEnum:
+      enum:
+      - text
+      - original
+      type: string
+      description: |-
+        * `text` - Text
+        * `original` - Original
+    Notes:
+      type: object
+      properties:
+        chapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChapterNote'
+        missing:
+          type: integer
+        working:
+          type: boolean
+      required:
+      - chapters
+      - missing
+      - working
+    OpEnum:
+      enum:
+      - position
+      - highlight.put
+      - highlight.delete
+      - bookmark.put
+      - bookmark.delete
+      - word.put
+      - word.review
+      - word.delete
+      type: string
+      description: |-
+        * `position` - position
+        * `highlight.put` - highlight.put
+        * `highlight.delete` - highlight.delete
+        * `bookmark.put` - bookmark.put
+        * `bookmark.delete` - bookmark.delete
+        * `word.put` - word.put
+        * `word.review` - word.review
+        * `word.delete` - word.delete
+    OperationRequest:
+      type: object
+      properties:
+        op:
+          $ref: '#/components/schemas/OpEnum'
+        book:
+          type: string
+          format: uuid
+          nullable: true
+        at:
+          type: string
+          format: date-time
+        data:
+          type: object
+          additionalProperties: {}
+      required:
+      - at
+      - data
+      - op
+    PatchedAccountPatchRequest:
+      type: object
+      properties:
+        preferences:
+          type: object
+          additionalProperties: {}
+        ask_enabled:
+          type: boolean
+    PatchedBookPatchRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 500
+        author:
+          type: string
+          maxLength: 500
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+        guard_on:
+          type: boolean
+        hide_future_titles:
+          type: boolean
+        finished:
+          type: boolean
+        tags:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 60
+          maxItems: 30
+        collections:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 120
+          maxItems: 30
+        accept:
+          type: boolean
+    Place:
+      type: object
+      properties:
+        ordinal:
+          type: integer
+        label:
+          type: string
+      required:
+      - label
+      - ordinal
+    Position:
+      type: object
+      properties:
+        bid:
+          type: string
+        offset:
+          type: integer
+        ordinal:
+          type: integer
+        at:
+          type: string
+          format: date-time
+        furthest:
+          type: integer
+        furthest_bid:
+          type: string
+      required:
+      - at
+      - bid
+      - furthest
+      - furthest_bid
+      - offset
+      - ordinal
+    QuestionRequestRequest:
+      type: object
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+      - question
+    ReadingDay:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        seconds:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        words:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+      required:
+      - date
+    SearchHit:
+      type: object
+      properties:
+        bid:
+          type: string
+        ordinal:
+          type: integer
+        page:
+          type: integer
+          nullable: true
+        before:
+          type: string
+        match:
+          type: string
+        after:
+          type: string
+        offset:
+          type: integer
+      required:
+      - after
+      - before
+      - bid
+      - match
+      - offset
+      - ordinal
+      - page
+    Sentence:
+      type: object
+      properties:
+        text:
+          type: string
+        refs:
+          type: array
+          items:
+            type: string
+      required:
+      - refs
+      - text
+    Session:
+      type: object
+      properties:
+        app_name:
+          type: string
+        google:
+          type: boolean
+        password_reset:
+          type: boolean
+        max_upload_mb:
+          type: integer
+        user:
+          allOf:
+          - $ref: '#/components/schemas/User'
+          nullable: true
+      required:
+      - app_name
+      - google
+      - max_upload_mb
+      - password_reset
+      - user
+    Stats:
+      type: object
+      properties:
+        words_per_minute:
+          type: integer
+          nullable: true
+        days:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReadingDay'
+      required:
+      - days
+      - words_per_minute
+    SyncRequestRequest:
+      type: object
+      properties:
+        operations:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationRequest'
+      required:
+      - operations
+    SyncResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyncResult'
+      required:
+      - results
+    SyncResult:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        message:
+          type: string
+      required:
+      - ok
+    TranslateRequestRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        language:
+          type: string
+          minLength: 1
+          maxLength: 40
+      required:
+      - language
+      - text
+    TranslateResponse:
+      type: object
+      properties:
+        translation:
+          type: string
+      required:
+      - translation
+    Turn:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        question:
+          type: string
+        answer:
+          type: string
+        sentences:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sentence'
+        status:
+          $ref: '#/components/schemas/TurnStatus'
+        error:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - question
+      - sentences
+    TurnStatus:
+      enum:
+      - pending
+      - done
+      - failed
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `done` - Done
+        * `failed` - Failed
+    UploadRequestRequest:
+      type: object
+      properties:
+        file_name:
+          type: string
+          minLength: 1
+          maxLength: 300
+        size:
+          type: integer
+      required:
+      - file_name
+      - size
+    UploadTicket:
+      type: object
+      properties:
+        book_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+        content_type:
+          type: string
+      required:
+      - book_id
+      - content_type
+      - url
+    Url:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+      - url
+    User:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        preferences:
+          type: object
+          additionalProperties: {}
+        ask_enabled:
+          type: boolean
+          nullable: true
+        has_password:
+          type: boolean
+          readOnly: true
+      required:
+      - ask_enabled
+      - email
+      - has_password
+      - preferences
+    Word:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        word:
+          type: string
+          maxLength: 100
+        definition:
+          type: string
+        context:
+          type: string
+        box:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        due_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        book_id:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        book_title:
+          type: string
+          readOnly: true
+          default: ''
+      required:
+      - book_id
+      - book_title
+      - created_at
+      - due_at
+      - word
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

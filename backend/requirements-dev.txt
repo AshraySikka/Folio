@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest
+pytest-django
+moto[s3,server]
+reportlab
+epubcheck
+ruff
+pip-licenses

@@ -1,0 +1,305 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-warn: var(--warn);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+:root,
+[data-theme='paper'] {
+  color-scheme: light;
+  --paper: #f7f3ea;
+  --raised: #fdfaf3;
+  --ink: #2a2622;
+  --soft: #675f55;
+  --line: #dfd7c8;
+  --warn: #8d3f2f;
+  --sand: rgb(219 180 92 / 0.42);
+  --sage: rgb(137 168 124 / 0.42);
+  --sky: rgb(122 160 190 / 0.4);
+  --rose: rgb(200 134 134 / 0.4);
+}
+[data-theme='white'] {
+  --paper: #ffffff;
+  --raised: #ffffff;
+  --ink: #1d1c1a;
+  --soft: #63605b;
+  --line: #e2e0dc;
+}
+[data-theme='sepia'] {
+  --paper: #efe1c8;
+  --raised: #f6ead4;
+  --ink: #3a2c1c;
+  --soft: #69563f;
+  --line: #d5c3a3;
+}
+[data-theme='dark'],
+[data-theme='black'] {
+  color-scheme: dark;
+  --paper: #1f1e1c;
+  --raised: #2a2926;
+  --ink: #d3ccc0;
+  --soft: #a29a8d;
+  --line: #3d3a35;
+  --warn: #dd9a88;
+  --sand: rgb(190 150 70 / 0.38);
+  --sage: rgb(110 145 100 / 0.42);
+  --sky: rgb(95 135 168 / 0.42);
+  --rose: rgb(175 105 105 / 0.42);
+}
+[data-theme='black'] {
+  --paper: #000000;
+  --raised: #171614;
+  --ink: #bdb6aa;
+  --line: #302d29;
+}
+
+@layer base {
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+/* Below 16 px, iPadOS zooms the page when a field is focused. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+button:not(:disabled),
+[role='button'] {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+input[type='range'] {
+  accent-color: var(--ink);
+  width: 100%;
+  height: 44px;
+}
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.rise {
+  animation: rise 180ms var(--ease-out);
+}
+.appear {
+  animation: appear 160ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The page */
+.reading {
+  color: var(--ink);
+  overflow-wrap: break-word;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.reading > * {
+  margin: 0;
+}
+.reading .paragraph {
+  text-indent: 1.4em;
+  widows: 2;
+  orphans: 2;
+}
+.reading .first {
+  text-indent: 0;
+}
+.reading .heading {
+  text-align: center;
+  text-wrap: balance;
+  hyphens: manual;
+  break-inside: avoid;
+  break-after: avoid;
+  line-height: 1.25;
+  margin: 1.6em 0 1em;
+  font-weight: 500;
+}
+.reading .heading:first-child {
+  margin-top: 1.2em;
+}
+.reading .level-1 {
+  font-size: 1.5em;
+}
+.reading .level-2 {
+  font-size: 1.25em;
+}
+.reading .level-3 {
+  font-size: 1.08em;
+}
+.reading .quote {
+  margin: 0.8em 1.6em;
+}
+.reading .verse {
+  white-space: pre-line;
+  text-align: left;
+  hyphens: manual;
+  margin: 0.8em 0 0.8em 1.6em;
+}
+.reading .list {
+  margin: 0.25em 0 0.25em 1.2em;
+}
+.reading .code {
+  white-space: pre-wrap;
+  text-align: left;
+  hyphens: manual;
+  font-size: 0.85em;
+  margin: 0.8em 0;
+}
+.reading .footnote {
+  font-size: 0.82em;
+  margin: 0.6em 0;
+}
+.reading .break {
+  text-align: center;
+  margin: 1em 0;
+  color: var(--soft);
+}
+.reading .figure {
+  break-inside: avoid;
+  text-align: center;
+  margin: 1em 0;
+}
+.reading .figure img {
+  max-width: 100%;
+  max-height: calc(var(--page-height) - 6em);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+[data-theme='dark'] .figure img,
+[data-theme='black'] .figure img {
+  filter: brightness(0.85);
+}
+.reading figcaption {
+  font-size: 0.82em;
+  font-style: italic;
+  line-height: 1.4;
+  margin-top: 0.5em;
+  text-align: center;
+}
+.reading mark {
+  color: inherit;
+  background: var(--sand);
+}
+.reading mark.sage {
+  background: var(--sage);
+}
+.reading mark.sky {
+  background: var(--sky);
+}
+.reading mark.rose {
+  background: var(--rose);
+}
+.reading mark.noted {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.reading mark.speaking,
+.reading mark.found {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.reading a,
+.reading .note {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--soft);
+  text-underline-offset: 0.18em;
+}
+.reading .note {
+  position: relative;
+  font-size: 0.72em;
+  vertical-align: super;
+  line-height: 0;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0 0.15em;
+  text-indent: 0;
+}
+/* A finger sized target around a tiny number. */
+.reading .note::after {
+  content: '';
+  position: absolute;
+  inset: -16px -14px;
+}
+
+/* Invisible, selectable words over an original PDF page. pdf.js sets the variables. */
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent {
+  display: contents;
+}

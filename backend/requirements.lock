@@ -1,0 +1,182 @@
+annotated-types==0.9.0
+    # via pydantic
+anthropic==2.25.0
+    # via -r requirements.txt
+anyio==4.16.0
+    # via
+    #   anthropic
+    #   httpx
+    #   httpx2
+asgiref==3.14.0
+    # via
+    #   django
+    #   django-allauth
+attrs==26.1.0
+    # via
+    #   jsonschema
+    #   referencing
+boto3==1.45.9
+    # via -r requirements.txt
+botocore==1.45.9
+    # via
+    #   boto3
+    #   s3transfer
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+    #   requests
+    #   sentry-sdk
+cffi==2.1.1
+    # via cryptography
+charset-normalizer==3.5.3
+    # via
+    #   pdfminer-six
+    #   requests
+cryptography==51.0.1
+    # via
+    #   pdfminer-six
+    #   pyjwt
+    #   pypdf
+defusedxml==0.7.1
+    # via -r requirements.txt
+dj-database-url==3.2.0
+    # via -r requirements.txt
+django==5.2.20
+    # via
+    #   -r requirements.txt
+    #   dj-database-url
+    #   django-allauth
+    #   djangorestframework
+    #   drf-spectacular
+django-allauth==65.23.4
+    # via -r requirements.txt
+djangorestframework==3.18.3
+    # via
+    #   -r requirements.txt
+    #   drf-spectacular
+docstring-parser==0.18.0
+    # via anthropic
+drf-spectacular==0.30.0
+    # via -r requirements.txt
+gunicorn==27.0.1
+    # via -r requirements.txt
+h11==0.16.0
+    # via
+    #   httpcore
+    #   httpcore2
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.18.4
+    # via httpx2
+httpx==0.29.0
+    # via -r requirements.txt
+httpx2==2.18.4
+    # via anthropic
+idna==3.22
+    # via
+    #   anyio
+    #   httpx
+    #   httpx2
+    #   requests
+inflection==0.6.1
+    # via drf-spectacular
+jiter==0.21.0
+    # via anthropic
+jmespath==1.1.0
+    # via
+    #   boto3
+    #   botocore
+jsonschema==4.26.0
+    # via drf-spectacular
+jsonschema-specifications==2025.9.1
+    # via jsonschema
+lxml==6.2.1
+    # via -r requirements.txt
+nh3==0.3.8
+    # via -r requirements.txt
+oauthlib==4.0.1
+    # via django-allauth
+opentelemetry-api==1.46.2
+    # via anthropic
+packaging==26.4
+    # via pytesseract
+pdfminer-six==20260107
+    # via pdfplumber
+pdfplumber==0.11.11
+    # via -r requirements.txt
+pgvector==0.5.1
+    # via -r requirements.txt
+pillow==13.0.0
+    # via
+    #   -r requirements.txt
+    #   pdfplumber
+    #   pytesseract
+psycopg==3.3.11
+    # via -r requirements.txt
+psycopg-binary==3.3.11
+    # via psycopg
+pycparser==3.12
+    # via cffi
+pydantic==2.14.4
+    # via anthropic
+pydantic-core==2.50.5
+    # via pydantic
+pyjwt==2.15.1
+    # via django-allauth
+pypdf==7.4.2
+    # via -r requirements.txt
+pypdfium2==5.16.1
+    # via
+    #   -r requirements.txt
+    #   pdfplumber
+pytesseract==0.3.13
+    # via -r requirements.txt
+python-dateutil==4.0.0
+    # via botocore
+pyyaml==6.0.5
+    # via drf-spectacular
+referencing==0.37.0
+    # via
+    #   jsonschema
+    #   jsonschema-specifications
+requests==2.34.2
+    # via django-allauth
+rpds-py==2026.12.2
+    # via
+    #   jsonschema
+    #   referencing
+s3transfer==0.19.5
+    # via boto3
+sentry-sdk==3.1.0
+    # via -r requirements.txt
+sniffio==1.3.1
+    # via anthropic
+sqlparse==0.6.1
+    # via django
+truststore==0.10.5
+    # via
+    #   httpcore2
+    #   httpx2
+typing-extensions==4.16.0
+    # via
+    #   anthropic
+    #   anyio
+    #   httpx2
+    #   opentelemetry-api
+    #   psycopg
+    #   pydantic
+    #   pydantic-core
+    #   referencing
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via pydantic
+tzdata==2026.6
+    # via python-dateutil
+uritemplate==4.2.0
+    # via drf-spectacular
+urllib3==2.8.1
+    # via
+    #   botocore
+    #   requests
+    #   sentry-sdk

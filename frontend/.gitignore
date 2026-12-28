@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+test-results/
+playwright-report/
+e2e/.auth/
+public/dict/
+public/pdf/
+*.tsbuildinfo
