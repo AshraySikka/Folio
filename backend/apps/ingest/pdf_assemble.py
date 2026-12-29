@@ -100,6 +100,7 @@ def assemble(raw_pages: list[dict], outline: list, meta: dict) -> Document:
     if removed:
         doc.warnings.append(f"Removed {plural(removed, 'repeated header, footer or page number', 'repeated headers, footers and page numbers')}.")
     vocabulary = collect_words(pages)
+    join_drop_caps(pages, body, vocabulary)
     indented = uses_indents(pages, body)
     paragraphs: list[Paragraph] = []
     for page in pages:
@@ -133,6 +134,45 @@ def body_size(pages) -> float:
         for line in page.lines:
             weights[round(line.size * 2) / 2] += len(line.text)
     return weights.most_common(1)[0][0] if weights else 12.0
+
+
+# Drop caps
+
+
+DROP_CAP = re.compile(r"^['\"\u2018\u201c]?[A-Z\u00c0-\u00de]$")
+
+
+def join_drop_caps(pages, body: float, vocabulary) -> None:
+    """A chapter's oversized first letter is its own line in the PDF. Put it back on its word."""
+    for page in pages:
+        for cap in [l for l in page.lines if l.size > 1.8 * body and DROP_CAP.match(l.text)]:
+            beside_cap = [
+                l
+                for l in page.lines
+                if l is not cap
+                and l.size < 0.6 * cap.size
+                and -0.2 * cap.size < l.x0 - cap.x1 < 0.6 * cap.size
+                and cap.y0 - 0.5 * body < (l.y0 + l.y1) / 2 < cap.y1 + 0.3 * body
+            ]
+            if not beside_cap:
+                continue
+            first = min(beside_cap, key=lambda l: l.y0)
+            word = WORD.match(first.text)
+            rest = word.group().lower() if word else ""
+            # "A man" keeps its space. "A" followed by "fter" does not get one.
+            apart = (
+                cap.text[-1] in "AIO"
+                and len(rest) > 2
+                and rest in vocabulary
+                and cap.text[-1].lower() + rest not in vocabulary
+            )
+            prefix = cap.text + (" " if apart else "")
+            first.text = prefix + first.text
+            first.runs = [[k, s + len(prefix), e + len(prefix)] for k, s, e in first.runs]
+            # Lines wrapped around the letter are not indented paragraphs.
+            for line in beside_cap:
+                line.x0 = cap.x0
+            page.lines.remove(cap)
 
 
 # Repeated headers, footers and page numbers
@@ -253,7 +293,8 @@ def take_caption(lines, figure, body) -> str:
             continue
         start = min(group, key=lambda l: l.y0) if group is below else max(group, key=lambda l: l.y0)
         looks = bool(CAPTION.match(start.text))
-        looks = looks or (not by_pattern and (start.size < 0.93 * body or start.covered_by("em")))
+        italic = start.covered_by("em") and start.size <= 1.1 * body
+        looks = looks or (not by_pattern and (start.size < 0.93 * body or italic))
         if not looks:
             continue
         taken = [start]

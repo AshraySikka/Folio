@@ -258,17 +258,16 @@ function Reply({ turn, onJump }: { turn: Turn; onJump: (bid: string) => void }) 
   const numbers = new Map<string, number>()
   for (const ref of turn.sentences.flatMap((s) => s.refs)) if (!numbers.has(ref)) numbers.set(ref, numbers.size + 1)
   return (
-    <p className="font-serif text-lg leading-relaxed">
-      {turn.sentences.map((sentence, i) => (
-        <span key={i}>
-          {sentence.text}
-          {sentence.refs.map((ref) => (
-            <button key={ref} type="button" aria-label={`Go to passage ${numbers.get(ref)}`} onClick={() => onJump(ref)} className="relative mx-0.5 inline-flex h-6 min-w-6 items-center justify-center rounded border border-line px-1 align-middle font-sans text-xs text-soft after:absolute after:-inset-2.5">
-              {numbers.get(ref)}
-            </button>
-          ))}{' '}
-        </span>
-      ))}
-    </p>
+    <div className="grid gap-2">
+      <p className="font-serif text-lg leading-relaxed">{turn.sentences.map((sentence) => sentence.text).join(' ')}</p>
+      <p className="flex flex-wrap items-center gap-3 text-sm text-soft">
+        From your pages
+        {[...numbers].map(([ref, number]) => (
+          <button key={ref} type="button" aria-label={`Go to passage ${number}`} onClick={() => onJump(ref)} className="relative inline-flex h-6 min-w-6 items-center justify-center rounded border border-line px-1 text-xs after:absolute after:-inset-1.5">
+            {number}
+          </button>
+        ))}
+      </p>
+    </div>
   )
 }

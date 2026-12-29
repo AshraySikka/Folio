@@ -86,7 +86,9 @@ class PageReader:
 
         if characters < 12 or is_garbled(lines):
             text_lines, confidence, ink = ocr_page(page, width, height)
-            if text_lines:
+            # Cover art: a few words, badly read. The picture is better than the guess.
+            words = sum(len(line["text"].split()) for line in text_lines)
+            if text_lines and not (words < 40 and confidence < 0.75):
                 result.update(lines=arrange(text_lines, width), ocr=True, conf=confidence)
                 return result
             if not ink:
