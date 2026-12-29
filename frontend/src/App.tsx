@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { Notice, Toasts, Waiting } from './components/ui'
-import { ResetPassword, VerifyEmail } from './features/auth/EmailLinks'
+import { ResetPassword } from './features/auth/EmailLinks'
 import { Login } from './features/auth/Login'
 import Library from './features/library/Library'
 import { errorText } from './lib/api'
@@ -36,8 +36,7 @@ export function App() {
     <>
       <Suspense fallback={<Waiting />}>
         <Routes>
-          <Route path="/reset-password/:key?" element={<ResetPassword />} />
-          <Route path="/verify-email/:key" element={<VerifyEmail />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           {session.user ? (
             <>
               <Route path="/" element={<Library />} />

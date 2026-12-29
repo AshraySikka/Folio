@@ -1,69 +1,61 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link } from 'react-router'
 import { useMutation } from '@tanstack/react-query'
 import { Button, Field, inputLook } from '../../components/ui'
 import { ApiError, errorText } from '../../lib/api'
-import { requestReset, resetPassword, verifyEmail } from '../../lib/session'
+import { requestReset, resetPassword } from '../../lib/session'
+import { CodeField, codeErrorText } from './CodeField'
 
-/** allauth replies 401 when the step worked and the reader still has to sign in. */
+/** allauth replies 401 when the step worked and the reader still has to do something. */
 async function finished(step: Promise<unknown>): Promise<void> {
   await step.catch((error: unknown) => {
     if (!(error instanceof ApiError && error.status === 401)) throw error
   })
 }
 
-const layout = 'mx-auto grid min-h-dvh max-w-sm content-center gap-5 px-6'
-
 export function ResetPassword() {
-  const { key } = useParams()
-  const navigate = useNavigate()
-  const [value, setValue] = useState('')
-  const act = useMutation({
-    mutationFn: () => finished(key ? resetPassword(key, value) : requestReset(value.trim())),
-    onSuccess: () => key && navigate('/'),
-  })
+  const [email, setEmail] = useState('')
+  const [code, setCode] = useState('')
+  const [password, setPassword] = useState('')
+  const send = useMutation({ mutationFn: () => finished(requestReset(email.trim())) })
+  const save = useMutation({ mutationFn: () => finished(resetPassword(code, password)) })
+  const startAgain = () => { setCode(''); send.reset(); save.reset() }
   return (
-    <main className={layout}>
-      <h1 className="font-serif text-3xl">{key ? 'Choose a new password' : 'Reset your password'}</h1>
-      {act.isSuccess && !key ? (
-        <p>If that address has an account, a link is on its way.</p>
+    <main className="mx-auto grid min-h-dvh max-w-sm content-center gap-5 px-6">
+      <h1 className="font-serif text-3xl">Reset your password</h1>
+      {save.isSuccess ? (
+        <p role="status">Your password is changed. Sign in with the new one.</p>
+      ) : send.isSuccess ? (
+        <>
+          <p>If {email.trim()} has an account, a code is on its way.</p>
+          <form className="grid gap-4" onSubmit={(event) => { event.preventDefault(); save.mutate() }}>
+            <CodeField value={code} onChange={setCode} />
+            <Field label="New password" hint="At least 10 characters.">
+              {(id) => <input id={id} type="password" required minLength={10} autoComplete="new-password" className={inputLook} value={password} onChange={(event) => setPassword(event.target.value)} />}
+            </Field>
+            {save.error && <p role="alert">{codeErrorText(save.error)}</p>}
+            <Button type="submit" kind="solid" disabled={save.isPending}>
+              Save password
+            </Button>
+          </form>
+          <button type="button" className="min-h-11 text-left text-sm underline underline-offset-4" onClick={startAgain}>
+            Start again
+          </button>
+        </>
       ) : (
-        <form className="grid gap-4" onSubmit={(event) => { event.preventDefault(); act.mutate() }}>
-          <Field label={key ? 'New password' : 'Email'} hint={key ? 'At least 10 characters.' : undefined}>
-            {(id) => <input id={id} type={key ? 'password' : 'email'} autoComplete={key ? 'new-password' : 'email'} minLength={key ? 10 : undefined} required className={inputLook} value={value} onChange={(event) => setValue(event.target.value)} />}
+        <form className="grid gap-4" onSubmit={(event) => { event.preventDefault(); send.mutate() }}>
+          <Field label="Email">
+            {(id) => <input id={id} type="email" autoComplete="email" required className={inputLook} value={email} onChange={(event) => setEmail(event.target.value)} />}
           </Field>
-          {act.error && <p role="alert">{errorText(act.error)}</p>}
-          <Button type="submit" kind="solid" disabled={act.isPending}>
-            {key ? 'Save password' : 'Send link'}
+          {send.error && <p role="alert">{errorText(send.error)}</p>}
+          <Button type="submit" kind="solid" disabled={send.isPending}>
+            Send code
           </Button>
         </form>
       )}
       <Link to="/" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
         Back to sign in
       </Link>
-    </main>
-  )
-}
-
-export function VerifyEmail() {
-  const { key = '' } = useParams()
-  const verify = useMutation({ mutationFn: () => finished(verifyEmail(key)) })
-  return (
-    <main className={layout}>
-      <h1 className="font-serif text-3xl">Confirm your email</h1>
-      {verify.isSuccess ? (
-        <p>
-          Your address is confirmed.{' '}
-          <Link to="/" className="underline underline-offset-4">
-            Continue
-          </Link>
-        </p>
-      ) : (
-        <Button kind="solid" disabled={verify.isPending} onClick={() => verify.mutate()}>
-          Confirm
-        </Button>
-      )}
-      {verify.error && <p role="alert">{errorText(verify.error)}</p>}
     </main>
   )
 }

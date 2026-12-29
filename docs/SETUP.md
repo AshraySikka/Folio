@@ -109,8 +109,8 @@ These two lines are arithmetic from the measurements, not measurements on Render
 
 ## At launch
 
-1. Set `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `DEFAULT_FROM_EMAIL` from any SMTP provider. This turns on password reset.
-2. Set `REQUIRE_EMAIL_VERIFICATION=true`, then widen `ALLOWED_EMAILS` or set `SIGNUP_OPEN=true`.
+1. Set `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `DEFAULT_FROM_EMAIL` from any SMTP provider. This turns on password reset, which emails a 6 digit code. On Render's free plan set `EMAIL_PORT=2525`, because ports 25, 465 and 587 are blocked.
+2. Set `REQUIRE_EMAIL_VERIFICATION=true` so new accounts confirm their address with a 6 digit code, then widen `ALLOWED_EMAILS` or set `SIGNUP_OPEN=true`.
 3. Move conversion to its own Render background worker: same repository and Docker settings, command `python manage.py worker`, same variables, and `EMBEDDED_WORKER=false` on the API.
 4. Sign in rate limits live in the memory of one process. With more than one API instance, add a shared cache first.
 

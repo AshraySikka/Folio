@@ -130,15 +130,21 @@ ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*"]
 # "none" for stage one. Set REQUIRE_EMAIL_VERIFICATION=true with SMTP at launch.
 REQUIRE_EMAIL_VERIFICATION = env.flag("REQUIRE_EMAIL_VERIFICATION")
 ACCOUNT_EMAIL_VERIFICATION = "mandatory" if REQUIRE_EMAIL_VERIFICATION else "none"
+# Addresses are confirmed, and passwords reset, with a 6 digit code typed into the app. A link in
+# an email would open the browser and not the app added to the Home Screen.
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = REQUIRE_EMAIL_VERIFICATION
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_TIMEOUT = 15 * 60
+ACCOUNT_EMAIL_VERIFICATION_SUPPORTS_RESEND = True
+ACCOUNT_PASSWORD_RESET_BY_CODE_ENABLED = True
+ACCOUNT_PASSWORD_RESET_BY_CODE_TIMEOUT = 15 * 60
+ACCOUNT_EMAIL_SUBJECT_PREFIX = f"{APP_NAME}: "
 SOCIALACCOUNT_EMAIL_VERIFICATION = "none"
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 HEADLESS_ONLY = True
 HEADLESS_CLIENTS = ("browser",)
 HEADLESS_FRONTEND_URLS = {
-    "account_confirm_email": f"{PUBLIC_ORIGIN}/verify-email/{{key}}",
     "account_reset_password": f"{PUBLIC_ORIGIN}/reset-password",
-    "account_reset_password_from_key": f"{PUBLIC_ORIGIN}/reset-password/{{key}}",
     "account_signup": f"{PUBLIC_ORIGIN}/login",
     "socialaccount_login_error": f"{PUBLIC_ORIGIN}/login?error=google",
 }
@@ -169,6 +175,7 @@ EMAIL_PORT = int(env.number("EMAIL_PORT", 587))
 EMAIL_HOST_USER = env.text("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = env.text("EMAIL_HOST_PASSWORD")
 EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 15  # A wrong port fails with an error instead of hanging.
 DEFAULT_FROM_EMAIL = env.text("DEFAULT_FROM_EMAIL", f"{APP_NAME} <no-reply@localhost>")
 
 REST_FRAMEWORK = {

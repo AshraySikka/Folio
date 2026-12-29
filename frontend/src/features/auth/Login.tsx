@@ -6,6 +6,7 @@ import { APP_NAME } from '../../config'
 import { ApiError, csrfToken, errorText } from '../../lib/api'
 import { authenticate, GOOGLE_URL } from '../../lib/session'
 import type { Session } from '../../lib/types'
+import { VerifyCode } from './VerifyCode'
 
 const GOOGLE_ERRORS: Record<string, string> = {
   signup_closed: 'That Google account is not on the invite list.',
@@ -24,6 +25,14 @@ export function Login({ session }: { session: Session }) {
   })
   const verify = enter.error instanceof ApiError && enter.error.status === 401
   const failed = params.get('error')
+  if (verify) {
+    return (
+      <main className="mx-auto grid min-h-dvh max-w-sm content-center gap-6 px-6 py-12">
+        <h1 className="font-serif text-4xl">{APP_NAME}</h1>
+        <VerifyCode email={email.trim()} onBack={() => { setCreating(false); setPassword(''); enter.reset() }} />
+      </main>
+    )
+  }
   return (
     <main className="mx-auto grid min-h-dvh max-w-sm content-center gap-6 px-6 py-12">
       <h1 className="font-serif text-4xl">{APP_NAME}</h1>
@@ -54,7 +63,7 @@ export function Login({ session }: { session: Session }) {
         <Field label="Password" hint={creating ? 'At least 10 characters.' : undefined}>
           {(id) => <input id={id} type="password" required minLength={creating ? 10 : undefined} autoComplete={creating ? 'new-password' : 'current-password'} className={inputLook} value={password} onChange={(event) => setPassword(event.target.value)} />}
         </Field>
-        {enter.error && <p role="alert">{verify ? 'Check your email for a link to confirm your address.' : errorText(enter.error)}</p>}
+        {enter.error && <p role="alert">{errorText(enter.error)}</p>}
         <Button type="submit" kind="solid" disabled={enter.isPending}>
           {creating ? 'Create account' : 'Sign in'}
         </Button>

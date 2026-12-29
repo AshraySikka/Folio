@@ -37,8 +37,10 @@ export async function authenticate(path: 'login' | 'signup', email: string, pass
 }
 export const signOut = () => api(`${AUTH}/auth/session`, { method: 'DELETE' }).catch(() => undefined) // 401 means signed out
 export const requestReset = (email: string) => api(`${AUTH}/auth/password/request`, { method: 'POST', body: { email } })
+/** The `key` here is the 6 digit code from the email. */
 export const resetPassword = (key: string, password: string) => api(`${AUTH}/auth/password/reset`, { method: 'POST', body: { key, password } })
 export const verifyEmail = (key: string) => api(`${AUTH}/auth/email/verify`, { method: 'POST', body: { key } })
+export const resendVerification = () => api(`${AUTH}/auth/email/verify/resend`, { method: 'POST' })
 export const changePassword = (current_password: string, new_password: string) =>
   api(`${AUTH}/account/password/change`, { method: 'POST', body: current_password ? { current_password, new_password } : { new_password } })
 export const GOOGLE_URL = `${AUTH}/auth/provider/redirect`
